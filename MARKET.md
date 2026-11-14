@@ -57,6 +57,7 @@
 | 图标 | ✅ `icon.svg` |
 | 一行简介与真实行为一致 | ✅ 见上 |
 | 仓库地址 | ✅ https://github.com/Krislu1221/dsh-html-panel |
+| 提交条目 | ✅ `docs/listing.yml`（等仓库满 1 天再向 awesome-dsh-plugin 提 PR） |
 | 截图 | ✅ 页面样例 2 张（`design/screenshots/`，叙述页 / 数据页）；右栏 UI 截图待补 |
 
 ## 一句话的自查（提交前）

@@ -1,0 +1,10 @@
+# awesome-dsh-plugin 提交条目（一个 YAML = 全部投稿）
+# 提交路径：awesome-dsh-plugin 仓库的 data/plugins/Krislu1221__dsh-html-panel.yml
+# 前置：目标仓库创建满 1 天（本仓库 2026-11-14 创建，最早 2026-11-15 可提 PR）
+# 规则：https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/blob/main/contributing.md
+url: https://github.com/Krislu1221/dsh-html-panel
+name: Krislu1221/dsh-html-panel
+category: ui
+description:
+  en: Shows each reply's HTML page in a right-sidebar tab, keeping them in order with ‹ › paging; pages render in an opaque-origin iframe with external CDNs blocked.
+  zh: 把每轮回答的 HTML 页放在右栏，可用 ‹ › 按顺序翻回历史；页面在隔离的 iframe 里渲染，禁用外部 CDN。
