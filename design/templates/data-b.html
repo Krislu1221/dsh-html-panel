@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<!--
+  TYPESET v1 · data-b（数据页模板）
+  ───────────────────────────────────────
+  用法：整份复制，只替换文字与行；不要改令牌。
+  适用：≥3 组可比数值、有表、方案对比。判定规则见 ../page-types.md。
+  结构：眉标 → 大标题 → 口径 → 大数字 → 表 / 条 → 来源
+  纪律：**不写导语、不写注释**。数据页的"注释"就是来源那一行，一句话。
+-->
+<html lang="zh-CN" data-page-type="data" data-typeset="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标题</title>
+<style>
+  :root{
+    --paper:#FFFFFF; --ink:#0A0A0A; --muted:#8A8A8A; --rule:#E8E8E8;
+    --accent:#D5231C;
+    --sans:"Helvetica Neue","PingFang SC",-apple-system,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:14px/1.6 var(--sans);
+       -webkit-font-smoothing:antialiased;padding:44px 30px 68px}
+  .page{max-width:760px;margin:0 auto}
+
+  .kicker{font:700 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:14px}
+
+  h1{font:800 clamp(26px,4.4vw,38px)/1.1 var(--sans);letter-spacing:-.035em}
+  .meta{font:400 11px/1.6 var(--mono);letter-spacing:.02em;color:var(--muted);margin-top:10px}
+
+  .figures{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:28px 0 0;
+    border-top:1px solid var(--ink);padding-top:14px}
+  .fig{padding:0 16px 0 0}
+  .fig + .fig{padding-left:16px;border-left:1px solid var(--rule)}
+  .fig b{display:block;font:800 clamp(24px,3.6vw,34px)/1 var(--sans);
+    letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+  .fig span{display:block;margin-top:6px;font:600 9px/1.4 var(--mono);
+    letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+  h2{font:700 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);margin:30px 0 10px}
+
+  .table{border-top:1px solid var(--ink)}
+  .row{display:grid;grid-template-columns:1fr 96px 96px;gap:12px;align-items:baseline;
+    padding:9px 0;border-bottom:1px solid var(--rule);font-size:13px}
+  .row.head{font:600 9px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);padding-bottom:8px}
+  .row .k{color:#222}
+  .row .v{text-align:right;font-variant-numeric:tabular-nums;color:#0A0A0A}
+  .row .v.bad{color:var(--accent);font-weight:700}
+
+  .bar-row{display:grid;grid-template-columns:1fr 48px;gap:10px;align-items:center;padding:7px 0}
+  .bar-row .lbl{font-size:12px;color:#333}
+  .bar-row .bar{grid-column:2 / span 1;display:none}
+  .bars{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:12px}
+  .bars .name{flex:0 0 118px;color:#333}
+  .bars .bar{flex:1;height:6px;background:var(--rule)}
+  .bars .bar i{display:block;height:100%;background:var(--ink)}
+  .bars .bar i.bad{background:var(--accent)}
+  .bars .v{flex:0 0 auto;font-variant-numeric:tabular-nums;color:#0A0A0A}
+
+  .source{border-top:1px solid var(--ink);margin-top:30px;padding-top:9px;
+    font:400 10.5px/1.7 var(--mono);color:var(--muted)}
+
+  @media (max-width:560px){
+    body{padding:30px 18px 54px}
+    .figures{grid-template-columns:repeat(2,1fr);row-gap:18px}
+    .fig:nth-child(3){padding-left:0;border-left:0}
+    .row{grid-template-columns:1fr 72px 72px;gap:8px}
+    .bars .name{flex-basis:86px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker">数据 · 主题</div>
+
+  <h1>标题：这一页要回答的那个问题。</h1>
+  <div class="meta">口径：样本 6 个 · 时间 2026-11-14 13:30 · 单位 token</div>
+
+  <!-- 大数字：4 个以内；每个只承载一个判断，不做装饰 -->
+  <div class="figures">
+    <div class="fig"><b>6</b><span>样本</span></div>
+    <div class="fig"><b>6</b><span>全被拒</span></div>
+    <div class="fig"><b>0</b><span>兼容</span></div>
+    <div class="fig"><b>3–5×</b><span>拒得快</span></div>
+  </div>
+
+  <!-- 表：列数不超过 4；值靠右、等宽；异常值用信号红 -->
+  <h2>对照 · 模型 × 角色</h2>
+  <div class="table">
+    <div class="row head"><span>模型</span><span>system</span><span>developer</span></div>
+    <div class="row"><span class="k">deepseek-v4.1</span><span class="v">200</span><span class="v bad">400</span></div>
+    <div class="row"><span class="k">qwen3.8-flash</span><span class="v">200</span><span class="v bad">400</span></div>
+    <div class="row"><span class="k">glm-5.3-prime</span><span class="v">200</span><span class="v bad">400</span></div>
+  </div>
+
+  <!-- 条：没有表的时候用它；条与表别在同一页重复同一组数 -->
+  <h2>分布 · 拒绝耗时占比</h2>
+  <div class="bars"><span class="name">developer 400</span><span class="bar"><i class="bad" style="width:26%"></i></span><span class="v">0.14s</span></div>
+  <div class="bars"><span class="name">system 200</span><span class="bar"><i style="width:100%"></i></span><span class="v">0.52s</span></div>
+
+  <!-- 来源：这一页唯一的"注释"，一行，必须写 -->
+  <div class="source">来源：/tmp/ljai-role-evidence.json · 实测 12 次 · 不代表上游真实路由</div>
+
+</div>
+</body>
+</html>

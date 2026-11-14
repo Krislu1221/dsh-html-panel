@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-type="narrative" data-typeset="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>叙述页样例 · 排版台设计语言</title>
+<style>
+  :root{
+    --paper:#FAF8F5; --ink:#17161A; --muted:#6E6A63; --rule:#E3DDD3;
+    --accent:#B4502A; --card:#FFFFFF; --r:14px;
+    --sans:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:"Songti SC","STSong","SimSun",serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);
+       -webkit-font-smoothing:antialiased;padding:46px 30px 70px}
+  .page{max-width:760px;margin:0 auto}
+
+  .kicker{display:flex;align-items:baseline;gap:12px;margin-bottom:26px;
+    font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .kicker .right{margin-left:auto;letter-spacing:.06em;font-weight:400;text-transform:none}
+
+  h1{font:700 clamp(30px,5.2vw,46px)/1.16 var(--serif);letter-spacing:-.022em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .dek{font-size:17px;line-height:1.7;color:#3B3833;margin-top:16px;max-width:36em}
+
+  .rule{height:1px;background:var(--rule);margin:34px 0}
+  .rule.short{width:64px;height:2px;background:var(--ink);margin:34px 0 26px}
+
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 0}
+  .figures > div{padding:20px 0 0}
+  .figures > div + div{padding-left:22px;border-left:1px solid var(--rule)}
+  .fig .n{font:600 clamp(26px,4vw,38px)/1 var(--sans);letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;display:block}
+  .fig .u{font-size:14px;color:var(--muted);margin-left:3px;font-weight:400}
+  .fig .l{font-size:12.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+    padding:26px 28px;margin:26px 0}
+  .card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px}
+  .card p{font-size:16.5px;line-height:1.7}
+  .card p + p{margin-top:10px;color:#3B3833}
+
+  h2{font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:34px 0 14px}
+
+  .rows .row{display:grid;grid-template-columns:96px 1fr;gap:16px;
+    padding:13px 0;border-top:1px solid var(--rule);font-size:14px;line-height:1.7}
+  .rows .k{font:600 10.5px/2.2 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rows .d{color:#3B3833}
+
+  .note{border-top:1px solid var(--rule);padding-top:16px;margin-top:34px;
+    display:grid;grid-template-columns:66px 1fr;gap:12px;font-size:13.5px;color:#4A463F;line-height:1.7}
+  .note b{font:600 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:560px){
+    body{padding:32px 20px 56px}
+    .figures{grid-template-columns:1fr}
+    .figures > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker"><span class="dot"></span><span>排版台 · 叙述页</span>
+    <span class="right">2026-11-14</span></div>
+
+  <h1>回答<em>排过</em>和没排过，是两种东西。</h1>
+  <p class="dek">这是「一页看清」的样子：结论占一块版面，数据变成数字，注意事项退到边角。
+  每一个元素都来自同一套令牌 —— 换一页，眼睛不用重新适应。</p>
+
+  <div class="rule short"></div>
+
+  <div class="figures">
+    <div class="fig"><span class="n">1</span><span class="u">个强调色</span>
+      <div class="l">层级靠字重与留白，不靠彩色</div></div>
+    <div class="fig"><span class="n">3</span><span class="u">级字号</span>
+      <div class="l">标题 / 正文 / 注释，一眼可分</div></div>
+    <div class="fig"><span class="n">0</span><span class="u">阴影</span>
+      <div class="l">分隔用 1px 细线，不靠投影</div></div>
+  </div>
+
+  <div class="card">
+    <div class="tag">结论</div>
+    <p>版面的秩序感，来自"少做选择"：一个强调色、一套骨架、一个结论。</p>
+    <p>代价是克制 —— 想强调第二件事时，只能换字号和留白，不能加第二种颜色。</p>
+  </div>
+
+  <h2>一页里有四件事</h2>
+  <div class="rows">
+    <div class="row"><span class="k">判断</span>
+      <span class="d">标题区一句话给出结论，读者三秒内知道这页值不值得读。</span></div>
+    <div class="row"><span class="k">证据</span>
+      <span class="d">数字组与对比条，把"感觉"换成能被核对的量。</span></div>
+    <div class="row"><span class="k">边界</span>
+      <span class="d">结论卡的第二句写清楚代价与例外，避免读者自己脑补。</span></div>
+    <div class="row"><span class="k">来源</span>
+      <span class="d">注释退到边角，写清数据从哪来、什么时候测的。</span></div>
+  </div>
+
+  <div class="note">
+    <b>说明</b>
+    <span>这一页是 <code>narrative-a.html</code> 的实例，令牌为 <code>TYPESET v1</code>。
+    复制模板替换文字即可复现，不需要改任何颜色。</span>
+  </div>
+
+</div>
+</body>
+</html>

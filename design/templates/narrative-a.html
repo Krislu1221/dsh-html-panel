@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<!--
+  TYPESET v1 · narrative-a（叙述页模板）
+  ───────────────────────────────────────
+  用法：整份复制，只替换文字与结构块；不要改令牌（改令牌 = typeset v2）。
+  适用：结论、复盘、解释、有叙事主线的内容。判定规则见 ../page-types.md。
+  结构：眉标 → 大标题 → 导语 → 短线 → 数字组 → 结论卡 → 对比条 → 注释
+  可删：数字组、对比条、注释 —— 删了也不塌，别硬凑。
+-->
+<html lang="zh-CN" data-page-type="narrative" data-typeset="v1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>标题</title>
+<style>
+  :root{
+    --paper:#FAF8F5; --ink:#17161A; --muted:#6E6A63; --rule:#E3DDD3;
+    --accent:#B4502A; --card:#FFFFFF; --r:14px;
+    --sans:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --serif:"Songti SC","STSong","SimSun",serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);
+       -webkit-font-smoothing:antialiased;padding:46px 30px 70px}
+  .page{max-width:760px;margin:0 auto}
+
+  .kicker{display:flex;align-items:baseline;gap:12px;margin-bottom:26px;
+    font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  .kicker .right{margin-left:auto;letter-spacing:.06em;font-weight:400;text-transform:none}
+
+  h1{font:700 clamp(30px,5.2vw,46px)/1.16 var(--serif);letter-spacing:-.022em}
+  h1 em{font-style:normal;color:var(--accent)}
+  .dek{font-size:17px;line-height:1.7;color:#3B3833;margin-top:16px;max-width:36em}
+
+  .rule{height:1px;background:var(--rule);margin:34px 0}
+  .rule.short{width:64px;height:2px;background:var(--ink);margin:34px 0 26px}
+
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);margin:6px 0 0}
+  .figures > div{padding:20px 0 0}
+  .figures > div + div{padding-left:22px;border-left:1px solid var(--rule)}
+  .fig .n{font:600 clamp(26px,4vw,38px)/1 var(--sans);letter-spacing:-.03em;
+    font-variant-numeric:tabular-nums;display:block}
+  .fig .u{font-size:14px;color:var(--muted);margin-left:3px;font-weight:400}
+  .fig .l{font-size:12.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em}
+
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+    padding:26px 28px;margin:26px 0}
+  .card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);margin-bottom:12px}
+  .card p{font-size:16.5px;line-height:1.7}
+  .card p + p{margin-top:10px;color:#3B3833}
+
+  h2{font:600 12px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;
+    color:var(--muted);margin:34px 0 14px}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 62px;align-items:center;
+    gap:14px;padding:9px 0;font-size:14px}
+  .bar-row .name{color:#3B3833}
+  .bar{height:7px;background:#EDE8E0;border-radius:4px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:4px;background:var(--ink)}
+  .bar i.hi{background:var(--accent)}
+  .bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px}
+
+  .note{border-top:1px solid var(--rule);padding-top:16px;margin-top:34px;
+    display:grid;grid-template-columns:66px 1fr;gap:12px;font-size:13.5px;color:#4A463F;line-height:1.7}
+  .note b{font:600 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  @media (max-width:560px){
+    body{padding:32px 20px 56px}
+    .figures{grid-template-columns:1fr}
+    .figures > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule)}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker"><span class="dot"></span><span>栏目 · 主题</span>
+    <span class="right">2026-11-14</span></div>
+
+  <h1>标题：一句<em>能被记住的话</em>。</h1>
+  <p class="dek">导语：这段只回答"这页要解决什么、结论是什么"，控制在三行内。
+  细节、证据、原始数据都不放这里 —— 读者先拿到判断，再决定要不要往下看。</p>
+
+  <div class="rule short"></div>
+
+  <!-- 数字组：3 个即可，超过 3 个就拆页；没有可比数字就整块删掉 -->
+  <div class="figures">
+    <div class="fig"><span class="n">6</span><span class="u">个样本</span>
+      <div class="l">一句话说明这数字管什么</div></div>
+    <div class="fig"><span class="n">2</span><span class="u">处缺口</span>
+      <div class="l">一句话说明它意味着什么</div></div>
+    <div class="fig"><span class="n">3–5</span><span class="u">倍差</span>
+      <div class="l">一句话说明对比基准</div></div>
+  </div>
+
+  <!-- 结论卡：一页只有一张。两句以内，第一句是判断，第二句是代价或边界 -->
+  <div class="card">
+    <div class="tag">结论</div>
+    <p>一句话结论 —— 能被复述、能指导下一步。</p>
+    <p>一句补充 —— 这个结论的边界、代价，或"什么情况下会不成立"。</p>
+  </div>
+
+  <!-- 对比条 / 清单：没有可比项就删；名字短，值靠右，数字等宽 -->
+  <h2>对比 · 栏目名</h2>
+  <div class="bar-row"><span class="name">对象 A</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">对象 B</span>
+    <span class="bar"><i style="width:64%"></i></span><span class="v">64%</span></div>
+
+  <!-- 注释：来源、口径、风险。退到边角，字号小于正文 -->
+  <div class="note">
+    <b>注意</b>
+    <span>来源与口径写清楚：数据从哪来、什么时候测的、哪些结论不能由此推出。
+    不写"据说""大概"。</span>
+  </div>
+
+</div>
+</body>
+</html>

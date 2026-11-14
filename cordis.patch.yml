@@ -1,0 +1,7 @@
+# dsh-html-panel bundle patch
+#
+# Installs one Host row. The Client half is shipped through package.json
+# `dsh.client` (platform: web) and exports `./client`.
+- insert:
+    - id: dsh-html-panel
+      name: 'dsh-html-panel'

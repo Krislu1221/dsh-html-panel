@@ -1,0 +1,22 @@
+{
+  "meta": {
+    "title": "Typeset",
+    "description": "Lays out each reply as one page in the Harness right sidebar, with history you can page back through."
+  },
+  "tab": {
+    "title": "Typeset",
+    "emptyTitle": "Nothing on this page yet",
+    "emptyBody": "Every reply gets laid out here as one page; the arrows page back through earlier ones.",
+    "refresh": "Refresh",
+    "sourceAuto": "Following the latest page",
+    "sourceManual": "Manually refreshed",
+    "errorTitle": "Could not load the panel data",
+    "open": "Open typeset",
+    "prev": "Previous page",
+    "next": "Next page",
+    "loadingTitle": "Loading this page",
+    "pageTypeNarrative": "Narrative",
+    "pageTypeData": "Data",
+    "pageTypeStatus": "Status"
+  }
+}

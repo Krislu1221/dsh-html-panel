@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>排版台 · 设计语言样例</title>
+<style>
+  /* ── tokens ───────────────────────────────────────── */
+  :root{
+    --paper:#FAF8F5; --ink:#17161A; --muted:#6E6A63; --rule:#E3DDD3;
+    --accent:#B4502A; --card:#FFFFFF;
+    --r:14px;
+    --sans:-apple-system,"PingFang SC","Helvetica Neue",sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;}
+  body{background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);
+       -webkit-font-smoothing:antialiased;padding:46px 30px 70px;}
+  .page{max-width:760px;margin:0 auto;}
+
+  /* ── 眉标 ─────────────────────────────────────────── */
+  .kicker{display:flex;align-items:baseline;gap:12px;margin-bottom:26px;
+          font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .kicker .right{margin-left:auto;color:var(--muted);letter-spacing:.06em;text-transform:none;font-weight:400;}
+
+  /* ── 标题区 ───────────────────────────────────────── */
+  h1{font-size:clamp(30px,5.2vw,46px);line-height:1.16;letter-spacing:-.022em;font-weight:700;}
+  h1 em{font-style:normal;color:var(--accent);}
+  .dek{font-size:17px;line-height:1.7;color:#3B3833;margin-top:16px;max-width:36em;}
+
+  .rule{height:1px;background:var(--rule);margin:34px 0;}
+  .rule.short{width:64px;height:2px;background:var(--ink);margin:34px 0 26px;}
+
+  /* ── 数字组 ───────────────────────────────────────── */
+  .figures{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:6px 0 0;}
+  .figures > div{padding:20px 0 0;}
+  .figures > div + div{padding-left:22px;border-left:1px solid var(--rule);}
+  .fig .n{font:600 clamp(26px,4vw,38px)/1 var(--sans);letter-spacing:-.03em;
+          font-variant-numeric:tabular-nums;display:block;}
+  .fig .u{font-size:14px;color:var(--muted);margin-left:3px;font-weight:400;}
+  .fig .l{font-size:12.5px;color:var(--muted);margin-top:7px;letter-spacing:.02em;}
+
+  /* ── 结论卡 ───────────────────────────────────────── */
+  .card{background:var(--card);border:1px solid var(--rule);border-radius:var(--r);
+        padding:26px 28px;margin:26px 0;}
+  .card .tag{font:600 10.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;
+             color:var(--accent);margin-bottom:12px;}
+  .card p{font-size:16.5px;line-height:1.7;}
+  .card p + p{margin-top:10px;color:#3B3833;}
+
+  /* ── 对比条 ───────────────────────────────────────── */
+  h2{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);
+     font-family:var(--mono);font-weight:600;margin:34px 0 14px;}
+  .bar-row{display:grid;grid-template-columns:118px 1fr 62px;align-items:center;
+           gap:14px;padding:9px 0;font-size:14px;}
+  .bar-row .name{color:#3B3833;}
+  .bar{height:7px;background:#EDE8E0;border-radius:4px;overflow:hidden;}
+  .bar i{display:block;height:100%;border-radius:4px;background:var(--ink);}
+  .bar i.hi{background:var(--accent);}
+  .bar-row .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-size:13px;}
+
+  /* ── 注释 ─────────────────────────────────────────── */
+  .note{border-top:1px solid var(--rule);padding-top:16px;margin-top:34px;
+        display:grid;grid-template-columns:66px 1fr;gap:12px;font-size:13.5px;color:#4A463F;}
+  .note b{font:600 10.5px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);}
+
+  @media (max-width:560px){
+    .figures{grid-template-columns:1fr;}
+    .figures > div + div{padding-left:0;border-left:0;border-top:1px solid var(--rule);}
+    body{padding:32px 20px 56px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="kicker"><span class="dot"></span><span>排版台 · 设计语言样例</span>
+    <span class="right">2026-11-14</span></div>
+
+  <h1>同一个回答，<em>排过</em>和没排过，是两种东西。</h1>
+  <p class="dek">这是「一页看清」的样子：结论占一块版面，数据变成条，注意事项退到边角。
+  下面每一个元素都来自同一套 token —— 你要的话，它可以成为排版台的默认语言。</p>
+
+  <div class="rule short"></div>
+
+  <div class="figures">
+    <div class="fig"><span class="n">6</span><span class="u">个模型</span>
+      <div class="l">同一请求，只换指令角色</div></div>
+    <div class="fig"><span class="n">2</span><span class="u">处缺口</span>
+      <div class="l">角色白名单 · 请求体上限</div></div>
+    <div class="fig"><span class="n">3<span style="font-size:.6em">×</span>5</span><span class="u">倍速差</span>
+      <div class="l">被拒比通过快 3–5 倍</div></div>
+  </div>
+
+  <div class="card">
+    <div class="tag">结论</div>
+    <p>失败发生在<b>请求进门那一刻</b>，跟具体模型无关 —— 换哪家都一样被拒。</p>
+    <p>报错把出错的值遮掉了，用户连"该改成什么"都无法判断。这一条比拒绝本身更值得修。</p>
+  </div>
+
+  <h2>角色对照 · 六个模型</h2>
+  <div class="bar-row"><span class="name">deepseek-v4.1</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">deepseek-v4-pro</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">qwen3.8-flash</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">glm-5.3-prime</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">kimi-k3.1-pro</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+  <div class="bar-row"><span class="name">MiniMax-M2.5</span>
+    <span class="bar"><i class="hi" style="width:100%"></i></span><span class="v">200 / 400</span></div>
+
+  <div class="note">
+    <b>注意</b>
+    <span>这张样例只演示<b>视觉语言</b>，不替代数据本身 —— 真页面的数字来自实测报文。
+    配色只用了一个强调色（赤褐），其余靠字重与留白拉层次。</span>
+  </div>
+
+</div>
+</body>
+</html>

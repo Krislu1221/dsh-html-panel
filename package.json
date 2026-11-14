@@ -1,0 +1,57 @@
+{
+  "name": "dsh-html-panel",
+  "version": "0.1.0",
+  "private": false,
+  "description": "排版台：把每次回答排成一页，放在 Harness 右栏，可往回翻历史。 · Typeset: every answer set as a page in the right pane, with paging back through history.",
+  "type": "module",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "docs/*.md",
+    "design/*.md",
+    "design/templates/*.html",
+    "design/demo/*.html",
+    "design/screenshots/*.png"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "keywords": [
+    "deepseek",
+    "harness",
+    "dsh",
+    "dsh-plugin",
+    "html",
+    "render",
+    "sidebar",
+    "typeset",
+    "排版台"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Krislu1221/dsh-html-panel.git"
+  },
+  "homepage": "https://github.com/Krislu1221/dsh-html-panel#readme",
+  "bugs": {
+    "url": "https://github.com/Krislu1221/dsh-html-panel/issues"
+  }
+}
