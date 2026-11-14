@@ -3,7 +3,7 @@
 > **A long answer, readable at a glance.**
 
 <p align="center">
-  <img src="icon.svg" width="88" alt="Typeset">
+  <img src="design/icons/icon-180.png" width="88" alt="Typeset">
 </p>
 
 ---

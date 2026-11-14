@@ -54,7 +54,7 @@
 | `dsh.bundle` 清单 + 可用 `dsh plugin add` 安装 | ✅ 已有 `cordis.patch.yml` |
 | `package.json` 非 `private`、有 `license` / `keywords` | ✅ 已改 |
 | 中英文 README | ✅ `README.md` / `README.en.md` |
-| 图标 | ✅ `icon.svg` |
+| 图标 | ✅ 赤褐纸感（`icon.svg` + `design/icons/icon-180.png` / `icon-512.png`） |
 | 一行简介与真实行为一致 | ✅ 见上 |
 | 仓库地址 | ✅ https://github.com/Krislu1221/dsh-html-panel |
 | 提交条目 | ✅ `docs/listing.yml`（等仓库满 1 天再向 awesome-dsh-plugin 提 PR） |

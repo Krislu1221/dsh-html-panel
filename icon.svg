@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="HTML render panel">
-  <rect x="4" y="6" width="56" height="52" rx="10" fill="#ffffff"/>
-  <rect x="4" y="6" width="56" height="52" rx="10" fill="none" stroke="#2f6bff" stroke-width="3"/>
-  <rect x="11" y="13" width="26" height="4" rx="2" fill="#2f6bff"/>
-  <rect x="11" y="22" width="42" height="3" rx="1.5" fill="#c7d7fb"/>
-  <rect x="11" y="29" width="34" height="3" rx="1.5" fill="#c7d7fb"/>
-  <rect x="11" y="36" width="38" height="3" rx="1.5" fill="#c7d7fb"/>
-  <path d="M25 46 L19 51 L25 56" fill="none" stroke="#12a150" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M33 46 L39 51 L33 56" fill="none" stroke="#12a150" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M30 45 L28 57" fill="none" stroke="#12a150" stroke-width="3" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" width="180" height="180" role="img" aria-label="排版台：左边文字，右边排好的一页">
+  <title>排版台 · Typeset</title>
+  <rect x="0.5" y="0.5" width="179" height="179" rx="38" fill="#FAF8F5"/>
+  <rect x="0.5" y="0.5" width="179" height="179" rx="38" fill="none" stroke="#E3DDD3" stroke-width="1"/>
+  <!-- 左：文字（衬线 T） -->
+  <text x="58" y="106" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="58" font-weight="400" letter-spacing="-2" fill="#17161A">T</text>
+  <!-- 右：排版页 -->
+  <rect x="98" y="36" width="58" height="108" rx="6" fill="#FFFFFF" stroke="#DCD5C8" stroke-width="1"/>
+  <rect x="109" y="52" width="16" height="3.5" fill="#B4502A"/>
+  <rect x="109" y="63" width="36" height="7" rx="3.5" fill="#17161A"/>
+  <rect x="109" y="79" width="36" height="2.5" rx="1.25" fill="#17161A" opacity="0.32"/>
+  <rect x="109" y="87" width="36" height="2.5" rx="1.25" fill="#17161A" opacity="0.32"/>
+  <rect x="109" y="95" width="24" height="2.5" rx="1.25" fill="#17161A" opacity="0.32"/>
 </svg>

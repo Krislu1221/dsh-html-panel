@@ -5,6 +5,7 @@
 url: https://github.com/Krislu1221/dsh-html-panel
 name: Krislu1221/dsh-html-panel
 category: ui
+icon: https://raw.githubusercontent.com/Krislu1221/dsh-html-panel/main/design/icons/icon-180.png
 description:
   en: Shows each reply's HTML page in a right-sidebar tab, keeping them in order with ‹ › paging; pages render in an opaque-origin iframe with external CDNs blocked.
   zh: 把每轮回答的 HTML 页放在右栏，可用 ‹ › 按顺序翻回历史；页面在隔离的 iframe 里渲染，禁用外部 CDN。

@@ -22,7 +22,8 @@
     "design/*.md",
     "design/templates/*.html",
     "design/demo/*.html",
-    "design/screenshots/*.png"
+    "design/screenshots/*.png",
+    "design/icons/*.png"
   ],
   "dsh": {
     "manifestVersion": 1,

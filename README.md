@@ -3,7 +3,7 @@
 > **复杂的回答，一页看清。**
 
 <p align="center">
-  <img src="icon.svg" width="88" alt="排版台">
+  <img src="design/icons/icon-180.png" width="88" alt="排版台">
 </p>
 
 ---
