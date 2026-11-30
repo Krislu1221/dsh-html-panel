@@ -65,6 +65,8 @@ const ASK_PATH = '/dsh-html-panel/ask';
 /** 客户端自检回报：DSH Web GUI 需认证、无头浏览器进不去时，这是唯一能看到 Client 半真实状态的通道。 */
 const REPORT_PATH = '/dsh-html-panel/client-report';
 let clientReport = null;
+/** /html 请求日志（最近 30 条，只记元数据）：诊断「面板到底在请求哪个会话」用。 */
+const requestLog = [];
 
 /** Fence extraction, identical in behaviour to the standalone OpenUI panel. */
 export function extractHtml(text) {
@@ -319,6 +321,28 @@ async function titleFor(ctx, sessionId) {
   return title;
 }
 
+/** 某会话面板页的最新写入时间（没有文件返回 0）。 */
+function pageRecencyFor(sessionId) {
+  try {
+    const dir = path.join(HTML_ROOT, sessionId);
+    let newest = 0;
+    for (const name of fs.readdirSync(dir)) {
+      if (!name.endsWith('.html')) continue;
+      const m = fs.statSync(path.join(dir, name)).mtimeMs;
+      if (m > newest) newest = m;
+    }
+    return newest;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * 请求没带 sessionId 时才走这里 —— 这是一次**猜测**，必须猜得诚实：
+ * 排序首选「最近真的有人写页」的会话（屏幕上正看着的那个几乎总是它），
+ * 「事件最多」只作平级时的次序。曾经只按 lastSeq 挑，结果面板跟着后台
+ * 最活跃的会话跑 —— 这就是串台（2026-12-01 修）。
+ */
 async function latestSessionId(ctx) {
   const store = service(ctx, 'sessions');
   if (store && typeof store.list === 'function') {
@@ -327,15 +351,16 @@ async function latestSessionId(ctx) {
       if (Array.isArray(live)) {
         const ranked = live
           .filter((session) => session && typeof session.id === 'string' && session.id.length > 0)
+          // A top-level session id carries the `session-` prefix; subagent
+          // sessions are bare uuids and must not win the auto-pick.
           .map((session) => ({
             id: session.id,
-            // A top-level session id carries the `session-` prefix; subagent
-            // sessions are bare uuids and must not win the auto-pick.
             preferred: /^session-/i.test(session.id) ? 1 : 0,
+            recency: pageRecencyFor(session.id),
             rank: Number(session.lastSeq || session.seq || 0),
           }))
-          .sort((a, b) => b.preferred - a.preferred || b.rank - a.rank);
-        if (ranked.length > 0) return { id: ranked[0].id, via: 'sessions.list' };
+          .sort((a, b) => b.preferred - a.preferred || b.recency - a.recency || b.rank - a.rank);
+        if (ranked.length > 0) return { id: ranked[0].id, via: 'auto-pick' };
       }
     } catch (error) {
       /* fall through to the persisted query */
@@ -406,7 +431,17 @@ export function apply(ctx) {
             writeJson(res, 405, { ok: false, code: 'method-not-allowed' });
             return;
           }
+          requestLog.push({
+            at: new Date().toISOString(),
+            hasSessionId: Boolean(sessionId),
+            sessionId: sessionId ? sessionId.slice(0, 13) : null,
+            index: wantedIndex,
+          });
+          if (requestLog.length > 30) requestLog.shift();
           try {
+            // 请求是否带了 sessionId：没带就是自动猜的，响应里如实标注，
+            // 壳会在顶栏写明「未绑定会话」，串台不再是隐形的。
+            const autoPicked = !sessionId;
             let resolved = sessionId;
             let via = sessionId ? 'request' : null;
             if (!resolved) {
@@ -454,6 +489,7 @@ export function apply(ctx) {
               found: Boolean(html),
               sessionId: resolved,
               title: await titleFor(ctx, resolved),
+              autoPicked,
               // 文件源没有「最新助手回复」的概念，所以只有在事件源那几页才判断 stale。
               via: files.length > 0 && entry && entry.file ? 'files' : via,
               total,
@@ -493,7 +529,7 @@ export function apply(ctx) {
             writeJson(res, 403, { ok: false, code: 'forbidden' });
             return;
           }
-          const out = { ok: true, services: {}, counts: {} };
+          const out = { ok: true, services: {}, counts: {}, recentHtmlRequests: requestLog };
           for (const name of ['sessionQuery', 'sessions', 'sessionController']) {
             const found = service(ctx, name);
             out.services[name] = found ? { present: true, methods: methodNames(found) } : null;

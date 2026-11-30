@@ -17,6 +17,7 @@
     "loadingTitle": "Loading this page",
     "pageTypeNarrative": "Narrative",
     "pageTypeData": "Data",
-    "pageTypeStatus": "Status"
+    "pageTypeStatus": "Status",
+    "unbound": "No session bound · following the most recent"
   }
 }

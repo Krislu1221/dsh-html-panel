@@ -49,6 +49,7 @@ window.__ModuleLoader__.load({
       updated: '更新于',
       staleHint: '最新回复没有排版页 · 显示较早的一页',
       history: '历史记录',
+      unbound: '未绑定会话 · 跟随最近更新的页',
       prev: '上一页',
       next: '下一页',
       loadingTitle: '正在取这一页',
@@ -71,6 +72,7 @@ window.__ModuleLoader__.load({
       updated: 'Updated',
       staleHint: 'Latest reply has no page \u00b7 showing an earlier one',
       history: 'History',
+      unbound: 'No session bound \u00b7 following the most recent',
       prev: 'Previous page',
       next: 'Next page',
       loadingTitle: 'Loading this page',
@@ -191,6 +193,8 @@ window.__ModuleLoader__.load({
           stale: Boolean(body && body.stale),
           // 页面自己声明的页型（<html data-page-type>）；宿主只读，不改渲染
           pageType: body && typeof body.pageType === 'string' ? body.pageType : null,
+          // 请求没带 sessionId 时宿主自动挑的会话 —— 顶栏要如实标注
+          autoPicked: Boolean(body && body.autoPicked),
           // 翻页：这个会话里一共有几段 html / 当前看的是第几段（0 基，-1 = 没有）
           total: body && typeof body.total === 'number' ? body.total : 0,
           index: body && typeof body.index === 'number' ? body.index : -1,
@@ -203,6 +207,7 @@ window.__ModuleLoader__.load({
           title: null,
           stale: false,
           pageType: null,
+          autoPicked: false,
           total: 0,
           index: -1,
           error: String((error && error.message) || error),
@@ -276,6 +281,7 @@ window.__ModuleLoader__.load({
         title: null,
         stale: false,
         pageType: null,
+        autoPicked: false,
         total: 0,
         index: -1,
         tick: 0,
@@ -298,6 +304,7 @@ window.__ModuleLoader__.load({
                 previous.error === next.error &&
                 previous.stale === next.stale &&
                 previous.pageType === next.pageType &&
+                previous.autoPicked === next.autoPicked &&
                 previous.title === next.title &&
                 previous.total === next.total &&
                 previous.index === next.index &&
@@ -313,6 +320,7 @@ window.__ModuleLoader__.load({
                 title: next.title,
                 stale: next.stale,
                 pageType: next.pageType,
+                autoPicked: next.autoPicked,
                 total: next.total,
                 index: next.index,
                 tick: previous.tick + 1,
@@ -372,6 +380,7 @@ window.__ModuleLoader__.load({
             title: next.title,
             stale: next.stale,
             pageType: next.pageType,
+            autoPicked: next.autoPicked,
             total: next.total,
             index: next.index,
             tick: Date.now(),
@@ -463,6 +472,29 @@ window.__ModuleLoader__.load({
       const t = runtime.translate || ((key) => (zh[key] !== undefined ? zh[key] : key));
       const [notice, setNotice] = React.useState(null);
 
+      // 诊断回报：这个面板实例解析到了哪个会话、props 长什么样。
+      // 串台排查靠它 —— 不用再猜 props 形状（2026-12-01）。
+      const propKeysRef = React.useRef(null);
+      React.useEffect(() => {
+        if (propKeysRef.current === sessionId) return;
+        propKeysRef.current = sessionId;
+        try {
+          fetch('/dsh-html-panel/client-report', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              pane: {
+                session: sessionId,
+                resolved: Boolean(sessionId),
+                propKeys: props && typeof props === 'object' ? Object.keys(props).slice(0, 20) : null,
+              },
+            }),
+          }).catch(() => {});
+        } catch {
+          /* 诊断失败不影响渲染 */
+        }
+      }, [sessionId]);
+
       // Accept the sandboxed document's write-back requests.
       React.useEffect(() => {
         const onMessage = (event) => {
@@ -499,7 +531,10 @@ window.__ModuleLoader__.load({
             ? t('staleHint')
             : t('following');
       // 前面带上会话标题：换会话后一眼看出面板跟的是哪个，空状态就不会像坏掉
-      const caption = (state.title ? state.title + ' · ' : '') + where + stamp;
+      // 面板没拿到本会话 ID 时，宿主只能猜一个 —— 必须让用户看得出这是猜的。
+      const caption =
+        (state.autoPicked ? t('unbound') + ' · ' : '') +
+        (state.title ? state.title + ' · ' : '') + where + stamp;
 
       // ── 壳的语言（设计语言 §六）：
       // 元信息全用等宽；赤褐只出现两处 —— 台标小点、当前页码；其余全部用宿主主题色，

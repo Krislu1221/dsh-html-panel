@@ -17,6 +17,7 @@
     "loadingTitle": "正在取这一页",
     "pageTypeNarrative": "叙述页",
     "pageTypeData": "数据页",
-    "pageTypeStatus": "状态页"
+    "pageTypeStatus": "状态页",
+    "unbound": "未绑定会话 · 跟随最近更新的页"
   }
 }
